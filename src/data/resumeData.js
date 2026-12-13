@@ -1,8 +1,8 @@
 export const resumeData = {
     personalDetails: {
         name: "Akshay E",
-        title: "Backend Developer – Python / Django",
-        title2: "Backend Specialist",
+        title: "Backend Developer | Python, Django, Node.js, TypeScript",
+        title2: "Backend Developer & Multi-Tenant SaaS Specialist",
         location: "Calicut, Kerala, India",
         phone: "+91 8075951964",
         email: "akshay.e.elayadath@gmail.com",
@@ -12,51 +12,46 @@ export const resumeData = {
         resumeLink: "/resume.pdf",
         profileImage: "/profile.png"
     },
-    professionalSummary: "I’m a Python backend developer with hands-on experience building and maintaining production systems using Django and Django REST Framework. My day-to-day work involves designing secure authentication workflows, building clean and predictable REST APIs, and optimizing databases to handle growing data and usage. I’ve worked on internal and client-facing platforms where reliability, performance, and security are critical. Over time, I’ve grown from a trainee into a backend developer by working directly on business-critical systems rather than isolated demo projects.",
+    professionalSummary: "Backend Developer building production multi-tenant SaaS platforms in hospitality, CRM, e-commerce, and HR. Strong in REST API design, authentication and RBAC, MongoDB and PostgreSQL, payment and messaging integrations, and AWS cloud infrastructure.",
     skills: [
         {
-            category: "Languages",
-            items: ["Python", "JavaScript"]
+            category: "Languages & Frameworks",
+            items: ["Python", "TypeScript", "JavaScript (Node.js)", "SQL", "Django", "Django REST Framework", "Flask", "API Maker"]
         },
         {
-            category: "Backend Frameworks",
-            items: ["Django", "Django REST Framework", "Flask"]
+            category: "Databases & Async",
+            items: ["MongoDB", "PostgreSQL", "MySQL", "Redis", "Celery", "WebSockets", "Django Channels"]
         },
         {
-            category: "Databases",
-            items: ["MySQL", "MongoDB", "SQLite", "postgresql"]
+            category: "Cloud, DevOps & Tools",
+            items: ["AWS (EC2, S3, RDS, SES, Translate)", "Docker", "Nginx", "PM2", "Git", "Postman", "Swagger"]
         },
         {
-            category: "Cloud & Infrastructure",
-            items: ["AWS EC2", "AWS S3", "AWS RDS"]
+            category: "Auth & Architecture",
+            items: ["JWT", "OAuth2 (UAE Pass)", "OTP", "Scope-Aware RBAC", "Multi-Tenant Design", "REST API Design"]
         },
         {
-            category: "Tools",
-            items: ["Git", "GitHub", "GitLab", "Docker", "Postman"]
+            category: "Integrations & APIs",
+            items: ["Stripe", "WhatsApp Cloud API", "Firebase", "Amazon Translate", "Payment Gateways"]
         },
         {
-            category: "Authentication & Security",
-            items: ["JWT Authentication", "OTP-based Authentication", "Role-Based Access Control (RBAC)"]
-        },
-
-        {
-            category: "Concepts",
-            items: ["REST APIs", "MVC Architecture", "ORM", "API Security"]
+            category: "Frontend & Additional",
+            items: ["React", "Tailwind CSS", "Vite", "OpenCV", "MediaPipe", "NumPy"]
         }
     ],
     experience: [
         {
-            role: "Backend Developer (Python)",
+            role: "Backend Developer (Python and Node.js)",
             company: "Brandmagics",
             duration: "Nov 2025 – Present",
             achievements: [
-                "Developing and maintaining scalable backend systems using Django and Django REST Framework.",
-                "Implemented secure authentication and authorization using OTP-based login, JWT authentication, and role-based access control.",
-                "Designed and optimized relational database schemas using MySQL to improve query efficiency and data consistency.",
-                "Built RESTful APIs with pagination, filtering, validation, and permission handling.",
-                "Developed admin, reporting, and analytics APIs for dashboards and operational insights.",
-                "Integrated third-party services and internal systems via secure APIs.",
-                "Collaborated with frontend, QA, and product teams on business-critical systems."
+                "Hotel guest-services SaaS (TypeScript, MongoDB): Built 100+ APIs for orders, bookings, staff, SLA escalation and analytics (PDF/Excel export); added passwordless OTP login via WhatsApp and Firebase.",
+                "Translation pipeline: Built an async Amazon Translate pipeline with a SHA-256 cache, auto-translating content into 18 languages.",
+                "QR/NFC tag platform: Migrated a Django backend to TypeScript (150+ APIs, 34 schemas); built tag generation, QR/barcode printing to S3, Stripe purchasing and WhatsApp OTP registration.",
+                "CRM and campaign platform: Owned the backend for contacts, email campaigns with open/click tracking and opportunity pipelines; Celery/Redis delivery, S3 storage, bulk import.",
+                "Multi-module SaaS and sales-ops platform: Designed scope-aware RBAC with Redis-cached permissions and active-unit switching; rebuilt a sales-ops backend (29+ tables, 100+ endpoints) with staff, storefront and API-key auth.",
+                "Certificate platform (Django, DRF): Built UAE Pass OAuth2 login, Stripe cycle billing and a multi-level commission engine.",
+                "HR and task platforms (Django, Channels): Built tenant-isolated HR APIs, real-time WebSocket chat and PDF reporting."
             ]
         },
         {
@@ -64,10 +59,9 @@ export const resumeData = {
             company: "Protec",
             duration: "Jul 2025 – Oct 2025",
             achievements: [
-                "Developed backend modules for management and content-driven platforms using Django.",
-                "Created REST APIs with pagination, filtering, and role-based permission controls.",
-                "Built admin-side APIs for analytics, monitoring, and user management.",
-                "Refactored existing codebases and optimized database queries to improve backend performance."
+                "Built Django/DRF APIs with pagination, filtering and role-based permissions, plus admin analytics.",
+                "Created admin-side APIs for monitoring, user management, and operational dashboards.",
+                "Optimized database queries and refactored backend logic to significantly improve response times."
             ]
         },
         {
@@ -75,72 +69,118 @@ export const resumeData = {
             company: "Quest Innovative Solutions",
             duration: "Jun 2023 – Feb 2024",
             achievements: [
-                "Gained a strong foundation in Python programming and object-oriented concepts.",
-                "Built Django and Flask applications with authentication, CRUD operations, and REST APIs.",
-                "Worked with SQL databases, API integrations, and basic frontend-backend interaction."
+                "Built Django and Flask applications with authentication, CRUD operations and REST APIs on SQL databases.",
+                "Acquired strong foundations in Python programming, object-oriented concepts, and relational schema design.",
+                "Implemented secure authentication flows and integrated third-party RESTful APIs."
             ]
         }
     ],
     projects: [
         {
-            title: "Scalable Backend Systems",
-            description: "Developed multiple backend systems using Django and Django REST Framework with a focus on clean architecture and modular design.",
-            category: "Backend",
+            title: "Hotel Guest-Services SaaS Platform",
+            description: "High-performance production SaaS managing orders, bookings, guest requests, and automated SLA escalations across hospitality properties.",
+            category: "Production SaaS",
             highlights: [
-                "Implemented RESTful APIs for user onboarding, authentication, role management, and transactional workflows.",
-                "Built secure authentication layers using JWT, OTP verification, and permission-based access control.",
-                "Designed and optimized MySQL schemas ensuring data integrity and performance for high-volume data.",
-                "Created admin, reporting, and analytics APIs for internal business operations.",
-                "Worked on deployment-ready backend services with environment-based configurations and AWS integration."
+                "Engineered 100+ REST APIs for guest orders, reservations, staff assignment, and SLA escalation tracking.",
+                "Implemented passwordless OTP authentication using WhatsApp Cloud API and Firebase auth.",
+                "Built real-time operational analytics with automated PDF and Excel reporting export pipelines.",
+                "Designed multi-tenant MongoDB schemas ensuring isolated, low-latency guest operations."
             ],
-            frameworks: ["Django", "Django REST Framework", "MySQL", "MongoDB", "AWS", "JWT", "OTP", "REST APIs", "MVC Architecture", "ORM", "API Security"]
+            frameworks: ["TypeScript", "Node.js", "MongoDB", "WhatsApp Cloud API", "Firebase", "AWS S3", "REST APIs"]
         },
         {
-            title: "Ekart",
-            description: "A full-featured E-commerce backend designed to handle product management, order processing, and user carts efficiently.",
-            category: "E-commerce",
+            title: "QR / NFC Smart Tag Platform",
+            description: "End-to-end platform for automated QR and NFC tag provisioning, digital asset rendering, Stripe checkouts, and customer onboarding.",
+            category: "SaaS & IoT",
             highlights: [
-                "Developed scalable product catalog and inventory management system.",
-                "Integrated secure payment gateways and order tracking logic.",
-                "Optimized database queries for fast product searching and filtering."
+                "Migrated legacy Django backend to TypeScript architecture spanning 150+ APIs and 34 schemas.",
+                "Built automated tag generation engine rendering dynamic QR and barcodes with streaming to AWS S3.",
+                "Integrated Stripe checkout and recurring purchasing workflows alongside WhatsApp OTP customer registration."
             ],
-            frameworks: ["Django", "Django REST Framework", "MySQL", "HTML", "CSS", "JavaScript"]
+            frameworks: ["TypeScript", "Node.js", "AWS S3", "Stripe", "WhatsApp Cloud API", "Docker", "Nginx"]
         },
         {
-            title: "Emalayalee",
-            description: "A community-focused platform for news and social interaction, built with high performance and accessibility in mind.",
-            category: "Web App",
+            title: "Multi-Module SaaS & Sales-Ops Architecture",
+            description: "Scalable sales-operations backend featuring dynamic unit switching, scope-aware permission caching, and unified storefront APIs.",
+            category: "Enterprise Backend",
             highlights: [
-                "Implemented content management system for news and articles.",
-                "Built interactive user discussion and commenting features.",
-                "Optimized media delivery and frontend performance."
+                "Designed scope-aware RBAC with Redis-cached permissions and active-unit context switching.",
+                "Rebuilt sales-ops backend spanning 29+ relational tables and 100+ secure endpoints.",
+                "Architected multi-credential security supporting internal staff, storefront customers, and API-key access."
             ],
-            frameworks: ["Django", "Django REST Framework", "MySQL"]
+            frameworks: ["Python", "Django", "Django REST Framework", "Redis", "PostgreSQL", "RBAC", "API Security"]
         },
         {
-            title: "Movie App",
-            description: "A movie discovery platform that aggregates data from external APIs to provide users with a seamless browsing experience.",
-            category: "Entertainment",
+            title: "CRM & Multi-Channel Campaign Engine",
+            description: "Data-driven marketing and CRM backend handling contact management, async email delivery, telemetry tracking, and bulk data imports.",
+            category: "Distributed Systems",
             highlights: [
-                "Integrated third-party Movie APIs (like TMDB) for real-time data.",
-                "Implemented advanced search and recommendation algorithms.",
-                "Developed a responsive UI for multi-device compatibility."
+                "Owned backend systems for contacts, opportunity pipelines, and segmented email campaigns.",
+                "Engineered async message distribution using Celery and Redis to handle bulk delivery efficiently.",
+                "Integrated real-time email open and click telemetry with Amazon S3 storage and bulk CSV/Excel imports."
             ],
-            frameworks: ["React", "React Router", "CSS", "JavaScript", "Tailwind CSS"]
+            frameworks: ["Python", "Django", "Celery", "Redis", "AWS S3", "AWS SES", "PostgreSQL"]
+        },
+        {
+            title: "Automated Multi-Lingual Translation Pipeline",
+            description: "High-throughput asynchronous content localization pipeline translating platform data into 18 languages with SHA-256 caching.",
+            category: "Cloud & Async",
+            highlights: [
+                "Engineered an async translation worker leveraging Amazon Translate for real-time localization in 18 languages.",
+                "Constructed an intelligent SHA-256 caching layer to eliminate redundant API calls and optimize cloud costs.",
+                "Seamlessly integrated with multi-tenant microservices with fault-tolerant retry strategies."
+            ],
+            frameworks: ["Python", "Amazon Translate", "AWS S3", "SHA-256 Caching", "Redis", "Asyncio"]
+        },
+        {
+            title: "Certificate & Licensing Platform",
+            description: "Digital compliance and certification engine with national identity verification, automated subscription billing, and commission logic.",
+            category: "FinTech & GovTech",
+            highlights: [
+                "Integrated UAE Pass OAuth2 authentication for secure government-grade digital identity verification.",
+                "Implemented Stripe cycle billing subscription workflows with automated invoice generation.",
+                "Engineered a multi-level commission calculation engine distributing affiliate earnings accurately."
+            ],
+            frameworks: ["Django", "Django REST Framework", "UAE Pass OAuth2", "Stripe", "PostgreSQL", "Celery"]
+        },
+        {
+            title: "Tenant-Isolated HR & Real-time Task System",
+            description: "Human resources and collaboration platform providing strict tenant data isolation, live team messaging, and automated audit reporting.",
+            category: "Real-time SaaS",
+            highlights: [
+                "Built tenant-isolated HR and task management REST APIs ensuring strict data segregation.",
+                "Implemented real-time bidirectional messaging and notifications using Django Channels and WebSockets.",
+                "Automated PDF document and performance report generation pipelines."
+            ],
+            frameworks: ["Django", "Django Channels", "WebSockets", "Redis", "PostgreSQL", "PDF Reporting"]
+        },
+        {
+            title: "AirBooking Platform",
+            description: "Full-stack flight booking platform with JWT authentication, admin approval workflows, flight search, and background queues.",
+            category: "Full Stack",
+            highlights: [
+                "Built Django/DRF APIs for authentication, flight search, and booking workflows.",
+                "Implemented an admin approval workflow for user registration and role-based permissions.",
+                "Added asynchronous background processing with Celery + Redis and React/Tailwind frontend."
+            ],
+            frameworks: ["Django", "Django REST Framework", "SimpleJWT", "Celery", "Redis", "React", "Tailwind CSS"]
         }
     ],
     education: [
         {
             degree: "B.Tech in Mechanical Engineering",
-            institution: "Ponnaiyah Ramajayam Institute of Science and Technology, Tamil Nadu"
+            institution: "Ponnaiyah Ramajayam Institute of Science and Technology, Tamil Nadu",
+            year: "Graduated 2023"
         },
         {
-            degree: "HSC",
-            institution: "St. Pauls Higher Secondary School, Calicut University"
+            degree: "Higher Secondary Certificate (HSC)",
+            institution: "St. Pauls Higher Secondary School, Calicut University",
+            year: "Completed"
         },
         {
-            degree: "SSLC",
-            institution: "St Francis English Medium School, Kozhikode"
+            degree: "Secondary School Leaving Certificate (SSLC)",
+            institution: "St Francis English Medium School, Kozhikode",
+            year: "Completed"
         }
     ]
 };

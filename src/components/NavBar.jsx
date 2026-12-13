@@ -1,61 +1,103 @@
-import React, { useState, useEffect } from "react";
-import { Menu, X } from 'lucide-react';
-import "../css/NavBar.css";
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
-function NavBar() {
-  const [isScrolled, setIsScrolled] = useState(false);
+const links = [
+  { label: 'Experience', href: '#experience' },
+  { label: 'Work', href: '#work' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#education' },
+];
+
+const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+  const closeMenu = () => setIsMenuOpen(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 100) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    let frame = 0;
+
+    const updateActiveSection = () => {
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const marker = window.innerHeight * 0.3;
+        const activeSections = links
+          .map(({ href }) => document.querySelector(href))
+          .filter((section) => section)
+          .map((section) => ({ id: section.id, top: section.getBoundingClientRect().top }))
+          .filter((section) => section.top <= marker)
+          .sort((a, b) => b.top - a.top);
+
+        setActiveSection(activeSections[0]?.id ?? '');
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
   }, []);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
-
   return (
-    <header className={`header ${isScrolled ? "scrolled" : ""} ${isMenuOpen ? "menu-open" : ""}`}>
-      <div className="container">
+    <header
+      className={`site-nav glass${isMenuOpen ? ' menu-open' : ''}`}
+      data-layout-anchor-id="nav"
+    >
+      <a className="brand mono" href="#top" onClick={closeMenu} aria-label="Akshay, home">
+        <span className="brand-mark" aria-hidden="true">AE</span>
+        <span className="brand-copy">
+          <span className="brand-name">akshay<span>.</span>dev</span>
+          <span className="brand-role">BACKEND / SAAS</span>
+        </span>
+      </a>
 
-        {/* Logo */}
-        <div className="logo">
-          <a href="#"><img src="./icon.png" alt="Akshay's Logo" className="h1-logo" /></a>
-        </div>
+      <nav
+        className={`nav-links${isMenuOpen ? ' is-open' : ''}`}
+        id="primary-navigation"
+        aria-label="Primary navigation"
+      >
+        {links.map((link, index) => (
+          <a
+            className="nav-link mono"
+            href={link.href}
+            key={link.href}
+            onClick={closeMenu}
+            aria-current={activeSection === link.href.slice(1) ? 'location' : undefined}
+          >
+            <span className="nav-number">{String(index + 1).padStart(2, '0')}</span>
+            <span className="nav-label">{link.label}</span>
+            <span className="nav-active-indicator" aria-hidden="true" />
+          </a>
+        ))}
+        <a className="nav-mobile-contact" href="#contact" onClick={closeMenu}>
+          Get in touch <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </nav>
 
-        {/* Mobile Toggle */}
-        <button className="mobile-menu-toggle" onClick={toggleMenu} aria-label="Toggle Menu">
-          {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+      <div className="nav-actions">
+        <a className="nav-cta" href="#contact" onClick={closeMenu}>
+          <span>Let&apos;s talk</span>
+          <span className="nav-cta-icon"><ArrowUpRight size={16} aria-hidden="true" /></span>
+        </a>
+        <button
+          className="nav-toggle"
+          type="button"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMenuOpen}
+          aria-controls="primary-navigation"
+        >
+          {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
-
-        {/* Navigation Menu */}
-        <nav className={`navbar ${isMenuOpen ? "active" : ""}`}>
-          <ul className="navbar-list">
-            <li><a href="#about" className="navbar-link" onClick={closeMenu}>About</a></li>
-            <li><a href="#skills" className="navbar-link" onClick={closeMenu}>Technical Arsenal</a></li>
-            <li><a href="#experience" className="navbar-link" onClick={closeMenu}>Professional Journey</a></li>
-            <li><a href="#projects" className="navbar-link" onClick={closeMenu}>Key Contributions</a></li>
-            <li><a href="#education" className="navbar-link" onClick={closeMenu}>Education</a></li>
-            <li><a href="#contact" className="navbar-link" onClick={closeMenu}>Get In Touch</a></li>
-          </ul>
-        </nav>
       </div>
     </header>
   );
-}
+};
 
 export default NavBar;
